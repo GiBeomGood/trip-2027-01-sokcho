@@ -5,6 +5,7 @@ GitHub Pages 정적 사이트(`docs/`, 빌드 없음). 사용자와는 한국어
 ## 구조
 - `docs/data/trip.json`: 일정 원본. 일정 변경은 여기만 고친다.
 - `docs/data/routes.json`: `build_routes.py`가 생성. 손으로 고치지 않는다.
+- `notes/`: 출발 전 확인할 것, 눈길·대체안.
 - `docs/js/app.js`, `docs/css/`: 화면. 색상은 `latte.css`에서만 정의.
 
 ## trip.json
@@ -32,8 +33,3 @@ uv run python -m http.server 8000 -d docs
 - 고정 조건: 22일 사우나, 23일 브런치 더 엠브로시아 오픈런, 24일 영금정 일출.
 - 취향: 강원도 음식, 원격줄서기 또는 짧은 대기, 통상적 가격, 보통 강도. 물회·통일전망대는 뺐음.
 - 차량: 전륜 하이브리드, 겨울용 타이어 아님. 눈 예상.
-
-## 첫 작업 (끝나면 이 절 삭제)
-1. `coordEstimated: true`인 장소를 `kakao_search.py`로 찾아 좌표, 주소, `kakaoId`를 채우고 플래그를 지운다.
-2. `build_routes.py` 실행. 계획보다 긴 구간을 사용자에게 보고한다.
-3. 차량 경로가 겨울 통제 구간(미시령옛길 상부)을 지나지 않는지 확인한다.
