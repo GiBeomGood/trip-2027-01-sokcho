@@ -1,0 +1,390 @@
+/* App tokens (palette lives in latte.css) */
+:root {
+  --day: var(--blue);
+  --radius: 14px;
+  --map-h: 46dvh;
+}
+
+* { box-sizing: border-box; }
+/* Author `display` rules (e.g. .map-error's grid) beat the UA's [hidden] style. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--base);
+  color: var(--text);
+  font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-x pan-y; /* scroll only: no pinch or double-tap zoom on the page */
+}
+/* touch-action isn't inherited, and WebKit stops looking at ancestors at a
+   scroll container (#list), so the html rule alone left the list zoomable on
+   iPhone. Put it on every element outside the map. */
+.topbar, .topbar *, .tabs, .tabs *, .list, .list *, .map-tools, .map-tools *, .leg-card, .leg-card * {
+  touch-action: pan-x pan-y;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+button { font: inherit; color: inherit; }
+
+.muted { color: var(--subtext0); }
+
+/* ---------- top bar ---------- */
+.topbar {
+  padding: calc(env(safe-area-inset-top) + 8px) 16px 8px;
+  background: var(--mantle);
+  border-bottom: 1px solid var(--crust);
+}
+.topbar h1 { margin: 0; font-size: 17px; }
+#subtitle { font-size: 12px; }
+
+/* ---------- map ---------- */
+.map-wrap {
+  position: relative;
+  height: var(--map-h);
+  flex: none;
+  transition: height .2s ease;
+  border-bottom: 1px solid var(--crust);
+}
+/* Absolute fill: works whether the wrapper height comes from --map-h (mobile)
+   or from grid stretching (desktop). z-index 0 keeps Kakao's internal layers
+   in their own stacking context, below the tool buttons and leg card. */
+#map { position: absolute; inset: 0; z-index: 0; background: var(--mantle); touch-action: none; /* Kakao handles pan/pinch */ }
+
+.map-tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* every tool button as wide as the widest */
+  gap: 6px;
+}
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--surface0);
+  background: var(--base);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--text) 18%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tool:active { background: var(--crust); }
+.ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ico .fill { fill: currentColor; stroke: none; }
+.map-wrap .when-expanded, .map-wrap.expanded .when-collapsed { display: none; }
+.map-wrap.expanded .when-expanded { display: inline; }
+
+.map-error {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  background: var(--mantle);
+  color: var(--subtext1);
+}
+
+/* map pins (Kakao CustomOverlay content) */
+.pin {
+  --c: var(--day);
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  border: 2px solid var(--base);
+  background: var(--c);
+  color: var(--base);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--text) 35%, transparent);
+  cursor: pointer;
+  transform: translateY(-2px);
+  transition: transform .15s ease;
+}
+.pin.optional { background: var(--base); color: var(--c); border: 2px dashed var(--c); }
+.pin.active { transform: translateY(-2px) scale(1.25); z-index: 10; }
+.pin-wrap { position: relative; }
+.pin-name {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  text-shadow: 0 0 2px var(--base), 0 0 2px var(--base), 0 0 3px var(--base);
+  pointer-events: none;
+}
+.me-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sapphire);
+  border: 3px solid var(--base);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--sapphire) 25%, transparent);
+}
+
+/* leg info card floating on the map */
+.leg-card {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 7;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--base);
+  border: 1px solid var(--surface0);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--text) 22%, transparent);
+}
+.leg-card .close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  color: var(--overlay1);
+  cursor: pointer;
+}
+.leg-card h3 { margin: 0 24px 6px 0; font-size: 14px; }
+
+/* ---------- tabs (horizontally scrollable; scales to any number of days) ---------- */
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  background: var(--base);
+  border-bottom: 1px solid var(--crust);
+  flex: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 1 0 auto;
+  min-width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--surface0);
+  background: var(--mantle);
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+.tab-day { font-weight: 700; font-size: 14px; line-height: 1.25; }
+.tab-date { font-size: 11px; color: var(--subtext0); line-height: 1.25; }
+.tab[aria-selected="true"] {
+  background: var(--tab-c);
+  border-color: var(--tab-c);
+  color: var(--base);
+}
+.tab[aria-selected="true"] .tab-date { color: var(--base); opacity: .85; }
+
+/* ---------- list ---------- */
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 12px calc(env(safe-area-inset-bottom) + 40px);
+  -webkit-overflow-scrolling: touch;
+}
+
+.card {
+  position: relative;
+  margin: 0 0 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--mantle);
+  border: 1px solid var(--crust);
+  scroll-margin: 12px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.card.active { border-color: var(--day); box-shadow: 0 0 0 2px color-mix(in srgb, var(--day) 30%, transparent); }
+.card-head { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.badge {
+  flex: none;
+  min-width: 38px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--day);
+  color: var(--base);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.badge.optional { background: var(--base); color: var(--day); border: 1.5px dashed var(--day); }
+.card-title { flex: 1; font-weight: 700; font-size: 15px; }
+/* Shared right-hand columns so every row's time lines up:
+   [ ... | time (fixed width) | chevron slot (fixed width) ] with identical right padding. */
+.time {
+  flex: none;
+  width: 76px;
+  font-size: 12px;
+  color: var(--subtext0);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.more {
+  flex: none;
+  width: 10px;
+  color: var(--overlay1);
+}
+.desc { margin: 4px 0 0; font-size: 13px; color: var(--subtext1); }
+.addr, .note { margin: 6px 0 0; font-size: 12px; color: var(--subtext0); }
+.chip {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--crust);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--subtext1);
+  vertical-align: 1px;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+/* Place cards: three equal-width buttons. */
+.card .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--surface0);
+  background: var(--base);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:active { background: var(--crust); }
+.btn.primary { background: var(--day); border-color: var(--day); color: var(--base); }
+
+/* plain timeline rows: lodging */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--subtext1);
+}
+.row.lodging { background: var(--base); border: 1px dashed var(--surface1); }
+.row .grow { flex: 1; }
+
+/* leg rows (between places) */
+.leg {
+  display: grid;
+  /* time/chevron widths and the 8px gap match the cards, so the time column lines up */
+  grid-template-columns: auto minmax(0, 1fr) 76px 10px;
+  column-gap: 8px;
+  align-items: start;
+  margin: 0 0 4px 18px;
+  padding: 6px 14px;
+  border-left: 3px solid var(--surface1);
+  border-right: 1px solid transparent; /* match cards' 1px border so right columns align */
+  font-size: 12.5px;
+  /* Icon, time and chevron are each centred in a box exactly one text line tall,
+     so they sit on the centre line of the row's first line. */
+  --line: 18px;
+  line-height: var(--line);
+  color: var(--subtext1);
+  cursor: default;
+}
+.leg.routed { border-left-color: var(--day); cursor: pointer; border-radius: 0 10px 10px 0; }
+.leg.routed:active, .leg.active { background: color-mix(in srgb, var(--day) 10%, transparent); }
+.leg.alt { border-left-style: dashed; border-left-color: var(--overlay0); }
+.leg .icon, .leg .time, .leg .more { height: var(--line); display: flex; align-items: center; }
+.leg .icon { flex: none; font-size: 15px; line-height: 1; }
+.leg .time { line-height: 1; }
+.leg .more { justify-content: flex-end; }
+.chev { width: 7px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.leg .sub { grid-column: 2 / -1; } /* detail lines run under the time column too */
+.leg .main { font-weight: 600; color: var(--text); }
+.leg .cmp { margin-top: 2px; }
+
+.verdict { font-weight: 700; white-space: nowrap; }
+.verdict.ok { color: var(--green); }
+.verdict.warn { color: var(--yellow); }
+.verdict.bad { color: var(--red); }
+
+.footnote {
+  margin: 18px 4px 0;
+  font-size: 11.5px;
+  color: var(--subtext0);
+}
+.footnote > div { margin: 0 0 6px; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 24px);
+  z-index: 50;
+  transform: translate(-50%, 20px);
+  padding: 9px 16px;
+  border-radius: 20px;
+  background: var(--text);
+  color: var(--base);
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* phones: "지도 크게" gives the map everything down to the day tabs; the list hides. */
+@media (max-width: 899px) {
+  body.map-expanded .map-wrap { flex: 1; height: auto; }
+  body.map-expanded .list { display: none; }
+}
+
+/* wider screens: map left, list right */
+@media (min-width: 900px) {
+  body {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "top top" "map tabs" "map list";
+  }
+  .topbar { grid-area: top; }
+  .map-wrap { grid-area: map; height: auto; border-right: 1px solid var(--crust); }
+  #btnExpand { display: none; }
+  .tabs { grid-area: tabs; }
+  .list { grid-area: list; }
+}

@@ -1,0 +1,382 @@
+{
+  "title": "속초·고성 2박 3일",
+  "subtitle": "자차 · 4명",
+  "days": [
+    {
+      "day": 1,
+      "date": "2027-01-22",
+      "start": "09:30",
+      "items": [
+        {
+          "type": "note",
+          "name": "출발 → 속초 (약 5시간)",
+          "duration": 300
+        },
+        {
+          "type": "stop",
+          "id": "market",
+          "name": "속초관광수산시장",
+          "address": "",
+          "lat": 38.2044,
+          "lng": 128.5905,
+          "coordEstimated": true,
+          "duration": 60,
+          "desc": "오징어순대 늦은 점심",
+          "note": "공영주차장(5번 게이트 맞은편), 1.5만원 이상 30분 무료(확인 필요). 점포별 영업시간 상이. 후보: 정이네."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 10
+        },
+        {
+          "type": "stop",
+          "id": "sbux",
+          "name": "스타벅스 영랑호리조트점",
+          "address": "",
+          "lat": 38.2185,
+          "lng": 128.572,
+          "coordEstimated": true,
+          "duration": 40,
+          "note": "마감 21:00/22:00 자료 불일치. 리조트 주차 무료(후기 기준)."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 30
+        },
+        {
+          "type": "stop",
+          "id": "hotel-d1-in",
+          "name": "소노캄 델피노 (숙소)",
+          "address": "강원특별자치도 고성군 토성면 미시령옛길 1153",
+          "lat": 38.2112,
+          "lng": 128.4925,
+          "coordEstimated": true,
+          "duration": 70,
+          "hotel": true,
+          "desc": "체크인 · 온천사우나",
+          "note": "체크인 15:00~22:00. 사우나 06:00~20:00 또는 07:00~19:00(확인: 033-639-3400). 대인 17,000원."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 30
+        },
+        {
+          "type": "stop",
+          "id": "cod",
+          "name": "속초생대구",
+          "address": "강원특별자치도 속초시 영랑해안3길 14",
+          "lat": 38.2178,
+          "lng": 128.5993,
+          "coordEstimated": true,
+          "duration": 70,
+          "desc": "저녁 · 생대구탕",
+          "note": "테이블링 원격줄서기(대기 2팀 이상). 금 주문마감 19:00, 화 휴무. 전용주차 약 8대. 033-636-9774"
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 30
+        },
+        {
+          "type": "stop",
+          "id": "hotel-d1-night",
+          "name": "소노캄 델피노 (숙소)",
+          "address": "강원특별자치도 고성군 토성면 미시령옛길 1153",
+          "lat": 38.2112,
+          "lng": 128.4925,
+          "coordEstimated": true,
+          "duration": 0,
+          "hotel": true,
+          "durationNote": "숙박"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2027-01-23",
+      "start": "07:40",
+      "items": [
+        {
+          "type": "stop",
+          "id": "hotel-d2-out",
+          "name": "소노캄 델피노 (숙소)",
+          "address": "강원특별자치도 고성군 토성면 미시령옛길 1153",
+          "lat": 38.2112,
+          "lng": 128.4925,
+          "coordEstimated": true,
+          "duration": 0,
+          "hotel": true,
+          "durationNote": "출발"
+        },
+        {
+          "type": "move",
+          "mode": "walk",
+          "minutes": 20
+        },
+        {
+          "type": "stop",
+          "id": "ambrosia",
+          "name": "더 엠브로시아",
+          "address": "강원특별자치도 고성군 토성면 미시령옛길 1153",
+          "lat": 38.2116,
+          "lng": 128.4932,
+          "coordEstimated": true,
+          "duration": 70,
+          "desc": "오픈런 브런치 · 델피노 EAST 10층",
+          "note": "08:00 개점. 식사 메뉴 확인 필요: 033-639-8340"
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 40
+        },
+        {
+          "type": "stop",
+          "id": "cable",
+          "name": "설악산 케이블카",
+          "address": "",
+          "lat": 38.173,
+          "lng": 128.4893,
+          "coordEstimated": true,
+          "duration": 110,
+          "desc": "권금성",
+          "cost": 64000,
+          "note": "예약 불가(현장 발권). 신흥사 주차 6,000원. 강풍 시 중단, 당일 운행 확인. 아이젠·장갑·방풍 재킷."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 40
+        },
+        {
+          "type": "stop",
+          "id": "makguksu",
+          "name": "백촌막국수",
+          "address": "",
+          "lat": 38.283,
+          "lng": 128.545,
+          "coordEstimated": true,
+          "duration": 60,
+          "desc": "점심",
+          "note": "케이블카에서 내려오면 테이블링 등록. 13:55~14:10 브레이크, 화·수 휴무. 대체: 송지호막국수."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 20
+        },
+        {
+          "type": "stop",
+          "id": "songji",
+          "name": "송지호 관망타워",
+          "address": "",
+          "lat": 38.337,
+          "lng": 128.512,
+          "coordEstimated": true,
+          "duration": 40,
+          "note": "동절기 09:00~16:40 입장. 요금 무료/1,000원 자료 불일치."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 20
+        },
+        {
+          "type": "stop",
+          "id": "ayajin",
+          "name": "아야진해변",
+          "address": "",
+          "lat": 38.2725,
+          "lng": 128.554,
+          "coordEstimated": true,
+          "duration": 90,
+          "desc": "산책 · 카페",
+          "note": "주차장 확인 필요."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 40
+        },
+        {
+          "type": "stop",
+          "id": "fish88",
+          "name": "88생선구이",
+          "address": "강원특별자치도 속초시 중앙부두길 71",
+          "lat": 38.2052,
+          "lng": 128.5933,
+          "coordEstimated": true,
+          "duration": 70,
+          "desc": "저녁",
+          "note": "브레이크 15:00~16:30, 주문마감 19:30. 1인 20,000원. 원격줄서기 확인 필요."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 30
+        },
+        {
+          "type": "stop",
+          "id": "hotel-d2-night",
+          "name": "소노캄 델피노 (숙소)",
+          "address": "강원특별자치도 고성군 토성면 미시령옛길 1153",
+          "lat": 38.2112,
+          "lng": 128.4925,
+          "coordEstimated": true,
+          "duration": 0,
+          "hotel": true,
+          "durationNote": "숙박"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2027-01-24",
+      "start": "06:40",
+      "items": [
+        {
+          "type": "stop",
+          "id": "hotel-d3-out",
+          "name": "소노캄 델피노 (숙소)",
+          "address": "강원특별자치도 고성군 토성면 미시령옛길 1153",
+          "lat": 38.2112,
+          "lng": 128.4925,
+          "coordEstimated": true,
+          "duration": 0,
+          "hotel": true,
+          "durationNote": "체크아웃"
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 30
+        },
+        {
+          "type": "stop",
+          "id": "yeonggeum",
+          "name": "영금정 해돋이 정자",
+          "address": "",
+          "lat": 38.2123,
+          "lng": 128.6018,
+          "coordEstimated": true,
+          "duration": 50,
+          "desc": "일출(약 07:40 추정)",
+          "cost": 0,
+          "note": "동명항 주차 30분 1,000원, 이후 10분당 300원. 핫팩·방한모·장갑."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 30
+        },
+        {
+          "type": "stop",
+          "id": "sundubu",
+          "name": "김영애할머니순두부",
+          "address": "강원특별자치도 속초시 원암학사평길 183",
+          "lat": 38.2045,
+          "lng": 128.5165,
+          "coordEstimated": true,
+          "duration": 50,
+          "desc": "아침",
+          "note": "07:00~14:00, 화 휴무. 무료 주차."
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 30
+        },
+        {
+          "type": "stop",
+          "id": "abai",
+          "name": "아바이마을",
+          "address": "",
+          "lat": 38.2016,
+          "lng": 128.5942,
+          "coordEstimated": true,
+          "duration": 100,
+          "desc": "골목·해변 둘러보기",
+          "cost": 0,
+          "note": "공영주차장 무료."
+        },
+        {
+          "type": "move",
+          "mode": "walk",
+          "minutes": null,
+          "note": "아바이마을 100분에 포함"
+        },
+        {
+          "type": "stop",
+          "id": "dancheon",
+          "name": "단천식당",
+          "address": "강원특별자치도 속초시 아바이마을길 17",
+          "lat": 38.2012,
+          "lng": 128.594,
+          "coordEstimated": true,
+          "duration": 70,
+          "desc": "점심 · 아바이순대·오징어순대",
+          "note": "08:30 개점, 마감 시간 확인 필요."
+        },
+        {
+          "type": "move",
+          "mode": "walk",
+          "minutes": null,
+          "note": "갯배 왕복 60분에 포함"
+        },
+        {
+          "type": "stop",
+          "id": "market-d3",
+          "name": "속초시장 (갯배 왕복)",
+          "address": "",
+          "lat": 38.2044,
+          "lng": 128.5905,
+          "coordEstimated": true,
+          "duration": 60,
+          "desc": "귀가 간식",
+          "note": "갯배 편도 대인 500원 현금. 11~4월 05:30~22:30."
+        },
+        {
+          "type": "move",
+          "mode": "walk",
+          "minutes": null,
+          "note": "갯배 왕복 60분에 포함"
+        },
+        {
+          "type": "stop",
+          "id": "abai-park",
+          "name": "아바이마을 주차장",
+          "address": "",
+          "lat": 38.1998,
+          "lng": 128.5945,
+          "coordEstimated": true,
+          "duration": 0,
+          "durationNote": "차 타는 곳"
+        },
+        {
+          "type": "move",
+          "mode": "car",
+          "minutes": 20
+        },
+        {
+          "type": "stop",
+          "id": "oeongchi",
+          "name": "외옹치 바다향기로",
+          "address": "",
+          "lat": 38.1893,
+          "lng": 128.6045,
+          "coordEstimated": true,
+          "duration": 60,
+          "note": "운영시간·통제·주차 확인 필요."
+        },
+        {
+          "type": "note",
+          "name": "속초 → 귀가 (약 5시간)",
+          "duration": 300
+        }
+      ]
+    }
+  ]
+}

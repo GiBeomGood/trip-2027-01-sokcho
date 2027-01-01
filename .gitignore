@@ -1,0 +1,7 @@
+# Local-only files: API keys, lodging coordinates, original spreadsheet, sanitizer
+private/
+
+# OS / tooling
+.DS_Store
+__pycache__/
+.venv/
