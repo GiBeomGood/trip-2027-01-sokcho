@@ -3,6 +3,7 @@
 GitHub Pages 정적 사이트(`docs/`, 빌드 없음). 사용자와는 한국어로 간결하게 대화한다.
 
 ## 구조
+- 배포: `main`의 `/docs`가 GitHub Pages.
 - `docs/data/trip.json`: 일정 원본. 일정 변경은 여기만 고친다.
 - `docs/data/routes.json`: `build_routes.py`가 생성. 손으로 고치지 않는다.
 - `notes/`: 출발 전 확인할 것, 눈길·대체안.
@@ -14,6 +15,9 @@ GitHub Pages 정적 사이트(`docs/`, 빌드 없음). 사용자와는 한국어
 - 숙소는 `"hotel": true`인 stop (번호 대신 H)
 - `move`: `mode` = `car`|`walk`, `minutes` (`null`: 앞뒤 일정에 포함)
 - `note`: 위치 없는 시간 행
+- 장소 추가·변경은 `kakao_search.py` 결과를 쓴다(`kakaoId` = URL 끝 숫자, 주소는 도로명 우선, 없으면 지번). 장소·순서·시각을 바꾸면 `build_routes.py` 재실행.
+- 장소 카드 길찾기(휴대폰): 차로 도착하는 곳은 티맵, 걸어가는 곳은 카카오맵.
+- OSM 도보 경로는 갯배를 타지 않고 돌아간다.
 
 ## 명령
 ```zsh
