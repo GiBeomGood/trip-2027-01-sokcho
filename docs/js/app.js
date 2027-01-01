@@ -378,7 +378,7 @@ function renderLeg(e) {
 function renderFootnote() {
   return el('div', { class: 'footnote' },
     el('div', {}, '이동 시간: 도보는 OpenStreetMap 도보 경로, 차량은 카카오모빌리티 미래 길찾기(해당 날짜·시각 출발 예측) 결과를 10분 단위로 올림한 값이에요.'),
-    el('div', {}, '구간(선)이나 리스트의 이동 줄을 누르면 경로가 강조돼요. 🧭 길찾기는 현재 위치에서 출발해요. 휴대폰에서는 앱으로 바로 열려요(차로 가는 장소는 티맵, 나머지는 카카오맵).'),
+    el('div', {}, '구간(선)이나 리스트의 이동 줄을 누르면 경로가 강조돼요. 🧭 길찾기는 휴대폰에서 앱으로 바로 열려요(차 이동은 티맵, 도보는 카카오맵). 현재 위치에서 출발하고, 지도 구간 카드의 도보·PC 길찾기만 구간 출발지에서 시작해요.'),
     el('div', {}, '겨울철 통제: 미시령옛길 정상~델피노삼거리 구간은 지나지 마세요. 눈길에는 체인을 준비하세요.'));
 }
 
@@ -555,6 +555,10 @@ function showLegCard(e) {
   const card = $('#legCard');
   const v = verdict(e);
   const title = `${e.from.label} ${e.from.name} → ${e.to.label} ${e.to.name}`;
+  // Same app choice as the place cards: TMAP for driving on phones, Kakao Map otherwise.
+  const tmap = IS_PHONE && e.mode === 'car';
+  const navTitle = tmap ? '티맵 길찾기' : '카카오맵 길찾기';
+  const appUrl = tmap ? tmapToUrl(e.to) : kakaoAppRouteUrl(e.to, e.mode, e.from);
   card.replaceChildren(...[
     el('button', { class: 'close', 'aria-label': '닫기', onclick: clearSelection }, '×'),
     el('h3', {}, title),
@@ -564,7 +568,12 @@ function showLegCard(e) {
     el('div', { class: 'cmp muted' }, compareLines(e).join(' · ')),
     v ? el('div', { class: `verdict ${v.cls}` }, v.text) : null,
     el('div', { class: 'actions' },
-      el('a', { class: 'btn primary', ...mapLink(kakaoAppRouteUrl(e.to, e.mode, e.from), kakaoLegUrl(e.from, e.to)) }, '🧭 카카오맵 길찾기')),
+      el('a', {
+        class: 'btn primary',
+        ...mapLink(appUrl, kakaoLegUrl(e.from, e.to)),
+        title: navTitle,
+        'aria-label': navTitle,
+      }, NAV_LABEL)),
   ].filter(Boolean)); // replaceChildren would print a null as the text "null"
 
   card.hidden = false;
